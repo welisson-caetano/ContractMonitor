@@ -1,0 +1,32 @@
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+
+# Build
+bin/
+obj/
+
+# User settings
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Test results
+TestResults/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+# Publish output
+publish/

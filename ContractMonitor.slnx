@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ContractMonitor.API/ContractMonitor.API.csproj" />
+    <Project Path="src/ContractMonitor.Application/ContractMonitor.Application.csproj" />
+    <Project Path="src/ContractMonitor.Domain/ContractMonitor.Domain.csproj" />
+    <Project Path="src/ContractMonitor.Infrastructure/ContractMonitor.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ContractMonitor.IntegrationTests/ContractMonitor.IntegrationTests.csproj" />
+    <Project Path="tests/ContractMonitor.UnitTests/ContractMonitor.UnitTests.csproj" />
+  </Folder>
+</Solution>
