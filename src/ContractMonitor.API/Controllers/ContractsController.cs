@@ -13,17 +13,20 @@ public class ContractsController : ControllerBase
     private readonly GetContractByIdService _getService;
     private readonly GetContractsService _getContractsService;
     private readonly UpdateContractService _updateContractService;
+    private readonly CancelContractService _cancelContractService;
 
     public ContractsController(
         CreateContractService createService,
         GetContractByIdService getService,
        GetContractsService getContractsService,
-       UpdateContractService updateContractService)
+       UpdateContractService updateContractService,
+       CancelContractService cancelContractService)
     {
         _createService = createService;
         _getService = getService;
         _getContractsService = getContractsService;
         _updateContractService = updateContractService;
+        _cancelContractService = cancelContractService;
     }
 
     [HttpPost]
@@ -89,22 +92,18 @@ public class ContractsController : ControllerBase
     }
 
 
-    [HttpPut("{id:guid}")]
-    public async Task<IActionResult> Update(
-        Guid id,
-        [FromBody] UpdateContractRequest request)
-    {
-        var updated = await _updateContractService.ExecuteAsync(
-            id,
-            request);
+    
+    
+  [HttpPost("{id:guid}/cancel")]
+public async Task<IActionResult> Cancel(
+    Guid id,
+    [FromBody] CancelContractRequest request)
+{
+    await _cancelContractService.ExecuteAsync(
+        id,
+        request.Reason);
 
-        if (!updated)
-            return NotFound(new
-            {
-                error = "Contrato não encontrado."
-            });
-
-        return NoContent();
-    }
+    return NoContent();
+}
 
 }

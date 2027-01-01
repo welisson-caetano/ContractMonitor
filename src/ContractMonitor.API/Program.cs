@@ -5,8 +5,13 @@ using ContractMonitor.Application.Interfaces;
 using ContractMonitor.Application.Contracts;
 using ContractMonitor.Infrastructure.Repositories;
 using ContractMonitor.Domain.Entities;
+using ContractMonitor.API.Exceptions;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -23,10 +28,12 @@ builder.Services.AddScoped<CreateContractService>();
 builder.Services.AddScoped<GetContractByIdService>();
 builder.Services.AddScoped<GetContractsService>();
 builder.Services.AddScoped<UpdateContractService>();
+builder.Services.AddScoped<CancelContractService>();
 builder.Services.AddControllers();
 
 
 var app = builder.Build();
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -41,4 +48,5 @@ app.MapControllers();
 
 app.Run();
 
+public partial class Program { }
 

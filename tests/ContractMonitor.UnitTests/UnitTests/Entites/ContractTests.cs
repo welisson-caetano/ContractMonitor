@@ -172,4 +172,19 @@ public class ContractTests
         // Assert
         Assert.Equal(ContractStatus.Expired, status);
     }
+
+    [Fact]
+    public void CancelContract_WhenContractIsExpired_ShouldThrowException()
+    {
+        // Arrange
+        var contract = new Contract(
+            "Contrato Expirado",
+            DateTime.Today.AddDays(-60),
+            DateTime.Today.AddDays(-30),
+            1000m);
+
+        // Act & Assert
+        Assert.Throws<InvalidOperationException>(() =>
+            contract.Cancel("Tentativa de cancelamento"));
+    }
 }

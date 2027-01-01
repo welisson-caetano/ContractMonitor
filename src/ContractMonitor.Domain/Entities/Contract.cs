@@ -64,17 +64,16 @@ public bool IsActive => Status == ContractStatus.Active;
     {
         if (Status != ContractStatus.Active)
             throw new InvalidOperationException(
-                "Contract is already inactive.");
+                "Only active contracts can be cancelled.");
 
         if (string.IsNullOrWhiteSpace(reason))
             throw new ArgumentException(
-                "Cancellation reason is required.");
+                "Cancellation reason is required.",
+                nameof(reason));
 
-        
         CancellationDate = DateTime.UtcNow;
-        CancellationReason = reason;
+        CancellationReason = reason.Trim();
     }
-
     public void Update(
     string name,
     DateTime startDate,
